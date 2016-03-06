@@ -2,7 +2,7 @@
 
 Meta is an addon that lists media from [The Movie Database](http://themoviedb.org) and [TheTVDB](http://thetvdb.com/). Upon media selection, Meta search through your local library, configured local folders and configured addons and displays a selection dialog to allow the user select which source to use for media playback. 
 
-Meta uses concurrent execution to browse through all configured addons and folders simultaneously. Additionally, discovered sources are displayed as they are found and there is no need to wait for the process to complete before selecting a sources (the selection dialog is self-updating). You may change this behavior in the addon's advanced settings to use a native selection dialog instead.
+Meta uses concurrent execution to browse through all configured addons and folders simultaneously. Additionally, discovered sources are displayed as they are found and there is no need to wait for the process to complete before selecting a source (the selection dialog is self-updating). You may change this behavior in the addon's advanced settings to use a native selection dialog instead.
 
 Meta can improve your current Kodi usage pattern:
 + **Focus on media first** Instead of searching for the same content through all of your addons, you simply find it in Meta and a list of all links from all configured addons and folders will be displayed right in front of you. 
