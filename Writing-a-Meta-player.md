@@ -1,6 +1,10 @@
 ## Writing a Meta-player
 
-A Meta-player is a json file with ".meta.json" file extension that specifies how to link an external addon, a local directory or your local library to Meta. A Meta-player can either specify a parameterized link to use for playing the media directly or specify the steps to use in order to browse through an external addon until list items that match the requested media are found. In this guide we will explain the format of a meta.json file, provide full examples and then provide a few tips that may make it easier for you to write a working Meta-player. Minimal familiarity with Python and JSON is recommended.
+A Meta-player is a json file with ".meta.json" file extension that specifies how to link an external addon, a local directory or your local library to Meta. A Meta-player can either specify a parameterized link to use for playing the media directly or specify the steps to use in order to browse through an external addon until list items that match the requested media are found. In this guide we will explain the format of a meta.json file, provide full examples and then provide a few guidelines that may make it easier for you to write a working Meta-player. Minimal familiarity with Python and JSON is recommended.
+
+TIP: if you want to maintain a set of Meta-players online, create a GitHub
+repository with all Meta-players and use the following endpoint as the link to
+use in Meta's settings: `https://api.github.com/repos/:owner/:repo/zipball`
 
 ## Table of Contents
   * [Parameters](#parameters)
