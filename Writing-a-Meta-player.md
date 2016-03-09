@@ -79,8 +79,21 @@ replaces whitespaces with a + sign. For example:
         First aired year
 - **network**:
         Broadcast network
+- **network_clear**:
+        Broadcast network without country code (e.g., "ABC (US)" -> "ABC")
 - **genre**:
         Genre as listed in TMDB
+
+####More parameters:
+Additional parameters can be accessed through the `info' parameter.
+Documentation is missing because these parameters can usually be omitted.
+For now I'll give a few examples:
+- {info[plot]}
+- {info[genre]}
+- {info[rating]}
+- {info[votes]}
+- {info[poster]}
+- {info[fanart]}
 
 ##Meta-player format
 
@@ -124,13 +137,9 @@ CommandSequence: list\<CommandItem\>
 
 CommandItem: dict
 ```    
-    "action": string [optional, default="RESOLVE"]
-        RESOLVE:  Calls xbmcplugin.setResolvedUrl on selected link.
-                    use it if final URL is video.
-        PLAY:     Calls xbmc.Player.play on selected link.
-                    use it if final URL is video but RESOLVE results in a dialog message reporting failed playback although video is playing in background.        
-        ACTIVATE: Calls Container.Update on selected link.
-                    use it if final URL is a folder or a custom view.
+    "action": string [optional, default="PLAY"]
+        PLAY:  Use it if final URL is video.
+        ACTIVATE: Use it if final URL is a folder or a custom view.
 
     "language": string [optional, default="en"]
         Language to use for parameters.
