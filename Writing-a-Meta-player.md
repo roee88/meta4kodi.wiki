@@ -2,9 +2,9 @@
 
 A Meta-player is a json file with ".meta.json" file extension that specifies how to link an external addon, a local directory or your local library to Meta. A Meta-player can either specify a parameterized link to use for playing the media directly or specify the steps to use in order to browse through an external addon until list items that match the requested media are found. In this guide we will explain the format of a meta.json file, provide full examples and then provide a few guidelines that may make it easier for you to write a working Meta-player. Minimal familiarity with Python and JSON is recommended.
 
-Tips: 
-    * Meta-players are located in the kodi/userdata/addon_data/plugin.video.meta/players folder
-    * If you want to maintain a set of Meta-players online, create a GitHub repository with all Meta-players and use the following endpoint as the link to use in Meta's settings: `https://api.github.com/repos/:owner/:repo/zipball`
+Tips:
+- Meta-players are located in the kodi/userdata/addon_data/plugin.video.meta/players folder
+- If you want to maintain a set of Meta-players online, create a GitHub repository with all Meta-players and use the following endpoint as the link to use in Meta's settings: `https://api.github.com/repos/:owner/:repo/zipball`
 
 ## Table of Contents
   * [Parameters](#parameters)
@@ -166,9 +166,19 @@ CommandItem: dict
         the steps to use are: ["{title}", "play movie"].
 
         There are 3 types of steps are available:
-            [*] **Regex** - Regular expression steps are used by default. Please see common regex symbols below if you are unfamiliar with regex. The matching is done by comparing the text in the addon to the step's regex. Before comparing, the following symbols are replaced with white-space in both the text from the addon and parameters: ., %20.  
-            [*] **Info** - Some addons specify season and episode number as an info label instead of the list item label. The {season}, {episode} and {season}x{episode} steps are specifically designed to match not only against the list item label but against info labels. 
-            [*] **Keyboard** - Keyboard steps are used to send text to the virtual keyboard. Continuing the previous example, if plugin.video.example has a Search item that opens the keyboard to search for a movie then the steps to use are: ["Search", "keyboard: {title}", "{title}", "play movie"].
+            [*] **Regex** - Regular expression steps are used by default. 
+                Please see common regex symbols below if you are unfamiliar with regex. 
+                The matching is done by comparing the text in the addon to the step's regex. 
+                Before comparing, the following symbols are replaced with white-space in
+                both the text from the addon and parameters: ., %20.  
+            [*] **Info** - Some addons specify season and episode number as an info label
+                instead of the list item label. The {season}, {episode} and {season}x{episode} 
+                steps are specifically designed to match not only against the list item label
+                but against info labels. 
+            [*] **Keyboard** - Keyboard steps are used to send text to the virtual keyboard.
+                Continuing the previous example, if plugin.video.example has a Search item
+                that opens the keyboard to search for a movie then the steps to use are:
+                ["Search", "keyboard: {title}", "{title}", "play movie"].
 
         Common regex symbols:
         .   - Any character.
