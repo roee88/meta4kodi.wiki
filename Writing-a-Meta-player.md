@@ -2,9 +2,9 @@
 
 A Meta-player is a json file with ".meta.json" file extension that specifies how to link an external addon, a local directory or your local library to Meta. A Meta-player can either specify a parameterized link to use for playing the media directly or specify the steps to use in order to browse through an external addon until list items that match the requested media are found. In this guide we will explain the format of a meta.json file, provide full examples and then provide a few guidelines that may make it easier for you to write a working Meta-player. Minimal familiarity with Python and JSON is recommended.
 
-TIP: if you want to maintain a set of Meta-players online, create a GitHub
-repository with all Meta-players and use the following endpoint as the link to
-use in Meta's settings: `https://api.github.com/repos/:owner/:repo/zipball`
+Tips: 
+    * Meta-players are located in the kodi/userdata/addon_data/plugin.video.meta/players folder
+    * If you want to maintain a set of Meta-players online, create a GitHub repository with all Meta-players and use the following endpoint as the link to use in Meta's settings: `https://api.github.com/repos/:owner/:repo/zipball`
 
 ## Table of Contents
   * [Parameters](#parameters)
@@ -64,7 +64,7 @@ replaces whitespaces with a + sign. For example:
 - **clearname**:
         Show name excluding year if present
 - **name**:
-        Formatted as "showname SXXEXX"
+        Formatted as "{showname} S{season:02d}E{episode:02d}" or "{showname} {absolute_number}" for anime
 - **title**:
         Episode title
 - **season**:
@@ -107,7 +107,7 @@ Root: dictionary
         installed.
         
     "id": string [optional, default=from file name]
-        Unique string identifier. As convension please use: 
+        Unique string identifier. As convention please use: 
         "provider.{your_name}.{addon_name}"
 
     "filters": dictionary [optional]
@@ -159,16 +159,17 @@ CommandItem: dict
             [*] plugin://plugin.video.example
 
     "steps": list<string> [optional]
-        List of parameterized regex entries to hint how to browse the external
-        addon. For example if plugin.video.example provides a list of public
+        List of parameterized hints to specify how to browse the external addon or folder. 
+        For example if plugin.video.example provides a list of public
         domain movies in its root, and after selecting a movie the user needs
         to select one of two list items: "play movie" or "play trailer" then
         the steps to use are: ["{title}", "play movie"].
-        
-        The matching is done by comparing the text in the addon to the step's
-        regex. Before comparing, the following symbols are replaced with
-        white-space in both the text from the addon and parameters: ., %20.
-        
+
+        There are 3 types of steps are available:
+            [*] **Regex** - Regular expression steps are used by default. Please see common regex symbols below if you are unfamiliar with regex. The matching is done by comparing the text in the addon to the step's regex. Before comparing, the following symbols are replaced with white-space in both the text from the addon and parameters: ., %20.  
+            [*] **Info** - Some addons specify season and episode number as an info label instead of the list item label. The {season}, {episode} and {season}x{episode} steps are specifically designed to match not only against the list item label but against info labels. 
+            [*] **Keyboard** - Keyboard steps are used to send text to the virtual keyboard. Continuing the previous example, if plugin.video.example has a Search item that opens the keyboard to search for a movie then the steps to use are: ["Search", "keyboard: {title}", "{title}", "play movie"].
+
         Common regex symbols:
         .   - Any character.
         *   - Previous character/group can appear zero or many times.
@@ -246,6 +247,42 @@ Description: Play using plugin.video.quasar.
         [
             {
                 "link": "plugin://plugin.video.quasar/show/{tmdb}/season/{season}/episode/{episode}/play"
+            }
+        ]
+    ]
+}
+```
+
+Filename: provider.flix2kodi.meta.json
+
+Description: Search using flix2kodi. This player shows how to use a keyboard step. Keep in mind that if you can avoid using keyboard steps please do. 
+
+```json
+{
+    "name": "Netflix",
+    "plugin": "plugin.video.flix2kodi",
+    "priority": 500,
+    "movies": [
+        [
+            {
+                "link": "plugin://plugin.video.flix2kodi/?mode=search&thumb&type=movie&url",
+                "steps": [
+                    "keyboard: {title}",
+                    "{title}.*"
+                ]
+            }
+        ]
+    ],
+    "tvshows": [
+        [
+            {
+                "link": "plugin://plugin.video.flix2kodi/?mode=search&thumb&type=show&url",
+                "steps": [
+                    "keyboard: {showname}",
+                    ".*{showname}.*",
+                    ".*Season {season}",
+                    "{episode}"
+                ]
             }
         ]
     ]
@@ -382,6 +419,21 @@ Then the CommandSequence to use (prefering 720P) is:
  {
   "link": "plugin://plugin.video.example/?mode=2&q={title}",
   "steps": ["{title}", ".*"]
+ }     
+]
+```
+
+Only if it is absolutely not possible to send a search term to the addon via plugin:// URL, you may try to use a keyboard step. Here is an example:
+
+```json
+[
+ {
+  "link": "plugin://plugin.video.example",
+  "steps": ["Search", "keyboard: {title}", "{title}", "\[720p\].*"]
+ },
+ {
+  "link": "plugin://plugin.video.example",
+  "steps": ["Search", "keyboard: {title}", "{title}", ".*"]
  }     
 ]
 ```
