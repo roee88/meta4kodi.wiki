@@ -5,6 +5,7 @@ A Meta-player is a json file with ".meta.json" file extension that specifies how
 Tips:
 - Meta-players are located in the kodi/userdata/addon_data/plugin.video.meta/players folder
 - If you want to maintain a set of Meta-players online, create a GitHub repository with all Meta-players and use the following endpoint as the link to use in Meta's settings: `https://api.github.com/repos/:owner/:repo/zipball`
+- Official Meta-players are maintained [Here](https://github.com/metate/official-meta-players). Feel free to submit a PR for any Meta-player for a legal addon.
 
 ## Table of Contents
   * [Parameters](#parameters)
