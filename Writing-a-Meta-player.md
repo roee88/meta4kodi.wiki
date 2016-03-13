@@ -174,7 +174,7 @@ CommandItem: dict
             [*] **Info** - Some addons specify season and episode number as an info label
                 instead of the list item label. The {season}, {episode} and {season}x{episode} 
                 steps are specifically designed to match not only against the list item label
-                but against info labels. 
+                but also against info labels. 
             [*] **Keyboard** - Keyboard steps are used to send text to the virtual keyboard.
                 Continuing the previous example, if plugin.video.example has a Search item
                 that opens the keyboard to search for a movie then the steps to use are:
