@@ -174,11 +174,14 @@ CommandItem: dict
             [*] **Info** - Some addons specify season and episode number as an info label
                 instead of the list item label. The {season}, {episode} and {season}x{episode} 
                 steps are specifically designed to match not only against the list item label
-                but also against info labels. 
+                but also against info labels. if you don't know if an addon sets the
+                info-labels, you can see it in `Media info' view of confluence (it would show
+                "Episode: SxE" on the right panel if the info-labels are set).
             [*] **Keyboard** - Keyboard steps are used to send text to the virtual keyboard.
                 Continuing the previous example, if plugin.video.example has a Search item
                 that opens the keyboard to search for a movie then the steps to use are:
-                ["Search", "keyboard: {title}", "{title}", "play movie"].
+                ["Search", "keyboard: {title}", "{title}", "play movie"]. Note that a
+                keyboard step can never be the last in a steps list. 
 
         Common regex symbols:
         .   - Any character.
@@ -188,7 +191,7 @@ CommandItem: dict
         .*  - Match anything (greedy).
         .*? - Match anything (not greedy).
         $$  - Match start of string or end of string or white-space or [ or ].
-              Note: not a standard regex but we have added it for continence.
+              Note: not a standard regex but we have added it for convenience.
 ```
 
 ##Full examples
