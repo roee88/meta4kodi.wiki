@@ -11,6 +11,7 @@ Tips:
   * [Parameters](#parameters)
       * [Movie parameters](#movie-parameters)
       * [TV show parameters](#tv-show-parameters)
+      * [More parameters](#more-parameters)
   * [Meta\-player format](#meta-player-format)
   * [Full examples](#full-examples)
   * [Tips and tricks](#tips-and-tricks)
@@ -22,9 +23,8 @@ The hints in a Meta-player can use parameters provided by Meta according to the
 selected media itself. For example, {title} is the movie's name, {imdb} is the
 movie's IMDB identifier, etc.
 
-Parameters are written inside curly brackets {}. [Formatting](https://docs.python.org/2/library/string.html#format-specification-mini-language) is also supported,
-e.g.: {season:02d} is replaced with a 2-letters season number with a leading
-zero if needed.
+Parameters are written inside curly brackets {}. [Formatting](https://docs.python.org/2/library/string.html#format-specification-mini-language) is also supported, e.g.: {season:02d} is replaced with a 2-letters season number with a leading zero if needed. Note that escaping curly brackets, if you need it for any other purpose other than
+specifying parameters, is achieved by writing {{ and }}.
 
 Text parameters also have siblings that determine how whitespaces are
 interpreted. Currently _escaped replaces whitespaces with %2520 and _+ 
