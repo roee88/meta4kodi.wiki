@@ -32,7 +32,7 @@ Currently you can use _escaped for %2520 (equals to the encoded whitespace symbo
 For example: 
 - {title}: Awesome movie
 - {title_+}: Awesome+movie
-- {title_+}: Awesome-movie
+- {title_-}: Awesome-movie
 - {title_escaped}: Awesome%2520movie
 - {title_escaped+}: Awesome%252Bmovie
 
