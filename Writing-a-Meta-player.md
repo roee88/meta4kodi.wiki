@@ -34,7 +34,8 @@ For example:
 - {title_-}: Awesome-movie
 - {title_escaped}: Awesome%2520movie
 - {title_escaped+}: Awesome%252Bmovie
-**warning:** this functionality is in beta state and therefore there is no guarantee that the syntax won't change in the future in order to allow more flexiblity.
+
+**warning: whitespace replacement functionality is in beta state and therefore there is no guarantee that the syntax won't change in the future in order to allow more flexiblity.
 
 
 ####Movie parameters:
