@@ -27,11 +27,14 @@ Parameters are written inside curly brackets {}. [Formatting](https://docs.pytho
 specifying parameters, is achieved by writing {{ and }}.
 
 Text parameters also have siblings that determine how whitespaces are
-interpreted. Currently _escaped replaces whitespaces with %2520 and _+ 
-replaces whitespaces with a + sign. For example: 
+interpreted. 
+Currently you can use _escaped for %2520 (equals to the encoded whitespace symbol %20 after unquoting), _escaped+ for %252B (equals to the encoded plus sign %2B after unquoting), _+ for plus and _- for dash.
+For example: 
 - {title}: Awesome movie
 - {title_+}: Awesome+movie
+- {title_+}: Awesome-movie
 - {title_escaped}: Awesome%2520movie
+- {title_escaped+}: Awesome%252Bmovie
 
 ####Movie parameters:
 - **id**:
