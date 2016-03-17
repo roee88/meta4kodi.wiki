@@ -35,8 +35,11 @@ For example:
 - {title_escaped}: Awesome%2520movie
 - {title_escaped+}: Awesome%252Bmovie
 
-**warning: whitespace replacement functionality is in beta state and therefore there is no guarantee that the syntax won't change in the future in order to allow more flexiblity.
-
+For other replacements you may apply functions to text parameters. Currently two functions are supported: 'ws' to replace whitespaces and 'replace' to replace any substring. The characters [ . : and ] must be escaped to &sbo; &dot; &colon; and &sbc; respectively. 
+Examples:
+- {title|ws(%2B)} will replace whitespaces with %2B (URL encoding for +)
+- {title|replace(&dot;,%20)} will replace dots with %20 (URL encoding for whitespsace)
+- {title|replace(&dot;, )|ws(%2520)} will replace dots with whitespaces and then whitespaces with %2520 (turns into %20 if the target addon calls urllib2.unquote on the parameter)
 
 ####Movie parameters:
 - **id**:
